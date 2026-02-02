@@ -1,0 +1,252 @@
+/* =========================================
+   Base Styles (Desktop)
+   ========================================= */
+
+.servicesSection {
+  background-color: #0f0b18; /* Slightly lighter than pure Obsidian for depth */
+  padding: 4rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Optional: Subtle background glow blob */
+.servicesSection::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.headerWrapper {
+  text-align: center;
+  margin-bottom: 5rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sectionTitle {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  letter-spacing: -0.5px;
+}
+
+.titleAccent {
+  color: #d8b4fe; /* Lavender */
+  position: relative;
+  display: inline-block;
+}
+
+/* Underline decoration for accent */
+.titleAccent::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: rgba(168, 85, 247, 0.3);
+  z-index: -1;
+  transform: skewX(-15deg);
+}
+
+.sectionSubtitle {
+  font-size: 1.1rem;
+  color: #94a3b8; /* Slate */
+  line-height: 1.6;
+}
+
+/* Grid System */
+.gridContainer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+/* Card Styles */
+.card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(168, 85, 247, 0.5); /* Violet Glow Border */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Image Area */
+.imageContainer {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.card:hover .cardImage {
+  transform: scale(1.08);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(15, 11, 24, 0.9) 100%);
+}
+
+.cardBadge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(10, 5, 20, 0.8);
+  color: #d8b4fe;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+/* Content Area */
+.cardContent {
+  padding: 2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.cardDescription {
+  font-size: 1rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  flex-grow: 1;
+}
+
+/* Footer / Link */
+.cardFooter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.learnMore {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  transition: color 0.3s;
+}
+
+.arrowIcon {
+  color: #a855f7;
+  font-weight: 700;
+  transition: transform 0.3s;
+}
+
+.card:hover .learnMore {
+  color: #d8b4fe;
+}
+
+.card:hover .arrowIcon {
+  transform: translateX(5px);
+  color: #d8b4fe;
+}
+
+/* =========================================
+   Media Query: 1024px (Laptops)
+   ========================================= */
+@media (max-width: 1024px) {
+  .container { padding: 0 1.5rem; }
+  
+  .sectionTitle { font-size: 2.5rem; }
+  
+  .gridContainer {
+    grid-template-columns: repeat(2, 1fr); /* Switch to 2 columns */
+    gap: 2rem;
+  }
+  
+  .cardTitle { font-size: 1.35rem; }
+}
+
+/* =========================================
+   Media Query: 768px (Tablets)
+   ========================================= */
+@media (max-width: 768px) {
+  .servicesSection { padding: 3rem 0; }
+  
+  .gridContainer {
+    grid-template-columns: 1fr; /* Switch to 1 column */
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .headerWrapper { margin-bottom: 3rem; }
+  
+  .imageContainer { height: 220px; }
+}
+
+/* =========================================
+   Media Query: 425.6px (Mobile L)
+   ========================================= */
+@media (max-width: 425.6px) {
+  .sectionTitle { font-size: 2rem; }
+  
+  .sectionSubtitle { font-size: 1rem; }
+  
+  .cardContent { padding: 1.5rem; }
+}
+
+/* =========================================
+   Media Query: 375.2px (Mobile M)
+   ========================================= */
+@media (max-width: 375.2px) {
+  .servicesSection { padding: 3rem 0; }
+  
+  .sectionTitle { font-size: 1.8rem; }
+  
+  .imageContainer { height: 180px; }
+  
+  .cardTitle { font-size: 1.25rem; }
+  
+  .cardDescription { font-size: 0.95rem; }
+}

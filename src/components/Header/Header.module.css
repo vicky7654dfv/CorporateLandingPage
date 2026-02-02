@@ -1,0 +1,242 @@
+/* Base Styles */
+.header {
+  background-color: rgba(10, 5, 20, 0.95); /* Deep Obsidian-Violet */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.15);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 0.8rem;
+}
+
+.logoWrapper {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logoImage {
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.3));
+}
+
+.companyName {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  justify-content: center;
+}
+
+.logoText {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.logoTextAccent {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #d8b4fe; /* Light Purple */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Desktop Nav */
+.navList {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 0;
+}
+
+.navLink {
+  position: relative;
+  text-decoration: none;
+  padding: 0.5rem 0;
+  transition: 0.3s;
+}
+
+.navText {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.navHoverLine {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #c084fc, #a855f7);
+  transition: width 0.3s ease;
+}
+
+.navLink:hover .navText { color: #ffffff; }
+.navLink:hover .navHoverLine { width: 100%; }
+
+/* Buttons */
+.consultButton, .loginButton {
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.consultButton {
+  background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 15px rgba(126, 34, 206, 0.3);
+}
+
+.consultButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(126, 34, 206, 0.5);
+}
+
+.loginButton {
+  background: transparent;
+  color: #d8b4fe;
+  border: 1px solid rgba(216, 180, 254, 0.3);
+}
+
+.loginButton:hover {
+  border-color: #d8b4fe;
+  background: rgba(216, 180, 254, 0.1);
+  color: #ffffff;
+}
+
+/* Mobile Toggle */
+.menuButton {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1002;
+}
+
+.menuBar {
+  width: 100%;
+  height: 2px;
+  background: #d8b4fe;
+  transition: 0.3s;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 3, 10, 0.6);
+  backdrop-filter: blur(5px);
+  z-index: 999;
+}
+
+/* =========================================
+   Media Queries
+   ========================================= */
+
+/* 1024px */
+@media (max-width: 1024px) {
+  .container { padding: 0 1.5rem; }
+  .navList { gap: 1rem; }
+  .logoText { font-size: 1rem; }
+  .logoTextAccent { font-size: 0.8rem; }
+}
+
+/* 768px (Mobile Breakpoint) */
+@media (max-width: 768px) {
+  .menuButton { display: flex; }
+  .nav { display: none; }
+
+  /* Open State */
+  .nav.navActive {
+    display: flex;
+    position: fixed;
+    /* Keeps header visible by offsetting menu down */
+    top: 75px; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    background: #0f0b18;
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    z-index: 1001;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    animation: slideDown 0.3s ease forwards;
+  }
+
+  .navActive .navList {
+    flex-direction: column;
+    width: 100%;
+    gap: 1.5rem;
+  }
+
+  .navActive .navLink, .navActive .consultButton, .navActive .loginButton {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .navActive .navText {
+    font-size: 1.1rem;
+    color: #ffffff;
+  }
+
+  .menuButton.open .menuBar:nth-child(1) { transform: translateY(10px) rotate(45deg); }
+  .menuButton.open .menuBar:nth-child(2) { opacity: 0; }
+  .menuButton.open .menuBar:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
+}
+
+/* 425.6px */
+@media (max-width: 425.6px) {
+  .logoText { font-size: 0.95rem; }
+  .logoTextAccent { font-size: 0.75rem; }
+  .container { padding: 0 1rem; }
+  /* Slight adjustment to top offset for smaller screens */
+  .nav.navActive { width: 95%; top: 70px; } 
+}
+
+/* 375.2px */
+@media (max-width: 375.2px) {
+  .logoWrapper { height: 32px; }
+  .consultButton, .loginButton { font-size: 0.8rem; padding: 0.6rem 1rem; }
+  .navActive .navText { font-size: 1rem; }
+  .nav.navActive { top: 65px; } /* Ensure header is visible on very small screens */
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateX(-50%) translateY(-15px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}

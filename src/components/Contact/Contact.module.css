@@ -1,0 +1,268 @@
+/* Base Layout */
+.contactSection {
+  background-color: #0a0514; /* Deep Obsidian */
+  padding: 5rem 0;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 2rem;
+  display: flex;
+  background: #0f0b18; /* Slightly lighter inner container */
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(168, 85, 247, 0.15); /* Violet Border */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Left Side: Info & Abstract Map */
+.infoWrapper {
+  flex: 0.8; /* Takes up slightly less space than form */
+  position: relative;
+  background-color: #1a1525;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem;
+}
+
+/* Abstract Dot Grid Pattern (CSS Map) */
+.mapBackground {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(168, 85, 247, 0.15) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  opacity: 0.6;
+}
+
+.overlayContent {
+  position: relative;
+  z-index: 2;
+}
+
+.infoTitle {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 2.5rem;
+}
+
+.infoItem {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  align-items: flex-start;
+}
+
+.icon {
+  font-size: 1.2rem;
+  filter: grayscale(100%) brightness(150%);
+}
+
+.infoItem p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.decorativeLine {
+  width: 50px;
+  height: 2px;
+  background: #a855f7;
+  margin: 1rem 0 1.5rem;
+}
+
+.operatingHours {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Right Side: Form */
+.formWrapper {
+  flex: 1.2;
+  padding: 4rem;
+  background: #0f0b18;
+}
+
+.formHeader {
+  margin-bottom: 2.5rem;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.8rem;
+}
+
+.highlight {
+  color: #a855f7; /* Electric Violet */
+  background: linear-gradient(90deg, #d8b4fe, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: #94a3b8; /* Slate */
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Form Styling */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.row {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.label {
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.required {
+  color: #a855f7;
+  margin-left: 4px;
+}
+
+.input, .textarea, .select {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 0.9rem;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.select option {
+  background-color: #1a1525;
+}
+
+/* Focus States */
+.input:focus, .textarea:focus, .select:focus {
+  outline: none;
+  border-color: #a855f7; /* Violet Focus */
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.15);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.input::placeholder, .textarea::placeholder {
+  color: #555;
+}
+
+/* Submit Button */
+.submitButton {
+  background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+  color: #ffffff;
+  border: none;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  box-shadow: 0 5px 20px rgba(126, 34, 206, 0.3);
+}
+
+.submitButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(126, 34, 206, 0.5);
+}
+
+.btnIcon {
+  font-size: 1.1rem;
+  transition: transform 0.3s;
+}
+
+.submitButton:hover .btnIcon {
+  transform: translateX(5px);
+}
+
+/* =========================================
+   Media Queries
+   ========================================= */
+
+/* 1024px */
+@media (max-width: 1024px) {
+  .infoWrapper, .formWrapper { padding: 2rem; }
+  .title { font-size: 2rem; }
+}
+
+/* 768px (Tablet / Mobile Breakpoint) */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    margin: 0 1.5rem;
+  }
+
+  .infoWrapper {
+    flex: none;
+    padding: 3rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .formWrapper {
+    flex: none;
+    padding: 3rem 2rem;
+  }
+  
+  .row { flex-direction: column; gap: 1.5rem; }
+
+  .title { font-size: 1.8rem; }
+}
+
+/* 425.6px (Mobile L) */
+@media (max-width: 425.6px) {
+  .contactSection { padding: 2rem 0; }
+  
+  .container { margin: 0 1rem; }
+  
+  .formWrapper, .infoWrapper { padding: 2rem 1.5rem; }
+  
+  .infoTitle { font-size: 1.5rem; }
+  
+  .title { font-size: 1.6rem; }
+  
+  .submitButton { width: 100%; }
+}
+
+/* 375.2px (Mobile M) */
+@media (max-width: 375.2px) {
+  .input, .textarea { padding: 0.8rem; }
+  .label { font-size: 0.8rem; }
+}
